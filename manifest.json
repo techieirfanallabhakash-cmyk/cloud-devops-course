@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Cloud & DevOps Engineer — Zero to Job Ready",
+  "short_name": "Cloud DevOps",
+  "description": "Free self-paced course: Linux, networking, AWS, Docker, CI/CD, Terraform, Ansible, Kubernetes, monitoring, plus English and professional communication.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f8fa",
+  "theme_color": "#0f766e",
+  "categories": ["education"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

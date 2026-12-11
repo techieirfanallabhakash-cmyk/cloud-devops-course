@@ -1,0 +1,87 @@
+// "Hindi mein samjho" (Hinglish) deep explanations. HI[lessonIndex] = {story, deep[], job, galti[], trick, master[]}
+window.HI = window.HI || {};
+Object.assign(window.HI, {
+0:{story:"Computer ko ek dhaba samjho 🍛. Customer order deta hai (INPUT). Cook khana banata hai (PROCESS). Bacha hua saamaan fridge mein rakhte hain (STORAGE). Aur plate customer ke table pe aati hai (OUTPUT). Bas! Duniya ka har computer, chahe tumhara laptop ho ya Amazon ka bada server, yahi 4 kaam karta hai.",
+deep:["Jab tum keyboard pe 'A' dabate ho, keyboard ek electrical signal bhejta hai. Operating system (Windows) usse pakadta hai aur batata hai ki kaunse program ko yeh signal chahiye.","CPU us program ki instructions padhta hai, ek second mein crore-on baar. Jo data abhi kaam mein hai, woh RAM mein rehta hai.","Save dabaya? Data SSD pe likha jaata hai. Light chali jaaye, phir bhi file bachi rahegi.","Result screen pe dikhta hai. Server mein screen nahi hoti; wahan output network ke through doosre computer ko jaata hai (jaise website ka page)."],
+job:"Cloud job mein jab koi bolega 'server slow hai', tum sochoge: input zyada aa raha hai (bahut users)? CPU busy hai? RAM full hai? Disk full hai? Yahi 4 parts check karke 80% problems pakad loge.",
+galti:["'systeminfo' ko 'system info' mat likhna, yeh ek hi word hai.","Server ko koi 'special jaadu machine' mat samjho. Woh bhi bas ek computer hai, bina screen ke."],
+trick:"I-P-S-O yaad rakho: 'Idli Pakao, Store karo, Order do' 😄 = Input, Process, Storage, Output.",
+master:["Ek website ka request aata hai. Usme Input, Process, Storage aur Output kya-kya hai? Apne words mein likho.","Server ke paas screen nahi hai, toh output kahan jaata hai?"]},
+
+1:{story:"Socho ek wedding ka kitchen hai 🎉. CPU = head cook (kaam karne wala). RAM = kitchen ki table (choti par haath ke paas). SSD = godown/store room (bada par door). Swap = table full ho gayi, toh cook baar-baar godown bhaag raha hai. Shaadi ka khana late! Computer bhi bilkul aise hi slow hota hai.",
+deep:["CPU ke andar cores hote hain. Tumhare i7-8665U mein 4 cores aur 8 threads hain, matlab 4 cook jo ek saath 8 kaam sambhal sakte hain.","CPU sirf RAM ke data pe kaam kar sakta hai. Isliye har program pehle SSD se RAM mein load hota hai. Isliye app kholne mein thoda time lagta hai.","RAM bahut fast hai (nanoseconds), SSD usse hazaron guna slow. Isliye jab RAM full hoti hai aur system swap (Windows mein page file) use karta hai, sab kuch dheema ho jaata hai.","Tumhare paas 16.9 GB RAM hai (16882032640 bytes ÷ 1,000,000,000). Itni RAM mein WSL, Docker aur ek chhota AI model aaram se chal sakte hain, ek-ek karke."],
+job:"Monitoring tools (CloudWatch, Grafana) mein sabse pehle yahi graphs dekhte hain: CPU %, memory %, disk %, swap. Interview mein puchenge 'server slow hai, kya check karoge?' Tum turant bologe: CPU, memory/swap, disk aur network.",
+galti:["Win32_CPU likhna galat hai. Sahi naam: Win32_Processor.","'select object-name' galat hai. Sahi: Select-Object Name (Select-Object ek command, phir space, phir property).","RAM zyada matlab CPU fast? Nahi! Dono alag cheezein hain."],
+trick:"'Cook, Table, Godown': CPU kaam karta hai, RAM table hai, SSD godown hai. Table full = godown ki daud = SWAP = slow 🐢.",
+master:["Agar ek server pe free RAM bahut kam hai aur swap 90% use ho raha hai, toh user ko kya feel hoga aur kyun?","Bytes ko GB mein kaise convert karte ho? 256052966400 bytes kitne GB hue?"]},
+
+2:{story:"Operating system ek building ka manager hai 🏢. Flats = programs. Manager decide karta hai kis flat ko kitni bijli (CPU), kitna paani (RAM) milega. Kernel us manager ka dimaag hai. Koi flat wala seedha meter room mein nahi ja sakta, sab manager se request karte hain.",
+deep:["Kernel OS ka core hai jo CPU, memory, disk aur devices control karta hai.","Programs system calls se kernel se cheezein maangte hain (file kholo, memory do, network pe bhejo).","Shell = woh program jo tumhari command sunta hai. Windows mein PowerShell, Linux mein Bash.","Linux ke kai 'flavours' (distros) hain: Ubuntu, Debian (apt use karte hain), Amazon Linux, Red Hat (dnf use karte hain). Kernel same, tools thode alag."],
+job:"Cloud servers zyada-tar Linux pe chalte hain kyunki free hai, halka hai aur GUI ki zaroorat nahi. Tumhe Ubuntu aur Amazon Linux dono ke commands ka farak pata hona chahiye, warna 'apt: command not found' jaisi galti hogi.",
+galti:["PowerShell mein seedha 'ver' chalana: yeh Command Prompt ki command hai. Use karo: cmd /c ver.","Windows 11 mein version 10.0 dekh ke ghabrana mat. Microsoft ne number 10.0 hi rakha hai."],
+trick:"'Kernel = Kitchen manager, Shell = Waiter' 🍽️. Tum waiter (shell) ko order dete ho, woh manager (kernel) tak pahunchata hai.",
+master:["Ubuntu aur Amazon Linux mein package install karne ka command kaise alag hai?","Server pe GUI kyun nahi rakhte? 2 reasons do."]},
+
+3:{story:"Path ek ghar ka address hai 🏠. Absolute path = poora address: 'House 12, MG Road, Pune'. Relative path = 'mere ghar se do ghar left'. Agar tum galat jagah khade ho, relative address se galat ghar pahunch jaoge!",
+deep:["Windows mein har drive ka letter hota hai: C:\\. Linux mein sab ek hi root se shuru hota hai: /.",". (dot) matlab 'jahan main abhi hoon'. .. (do dot) matlab 'ek folder upar'.","PowerShell mein Linux jaise chhote naam (alias) bhi chalte hain: pwd, ls, cd. Asal naam: Get-Location, Get-ChildItem, Set-Location.","Folder ke naam mein space ho toh quotes lagao: cd \"My Folder\"."],
+job:"Scripts aur cron jobs mein hamesha absolute path use karte hain, kyunki script kahin se bhi chal sakti hai. Galat path = 'file not found' = raat ko on-call pe phone 📞.",
+galti:["Kahan ho bhool jaana. Har thodi der mein pwd chala lo.","Linux mein \\ use karna. Linux sirf / samajhta hai."],
+trick:"'pwd = Pata Woh Directory' 😄 (main kahan hoon?), 'ls = List Saaman', 'cd = Chalo Directory'.",
+master:["Tum C:\\Users\\Admin\\Documents mein ho. cd ..\\Downloads ke baad kahan pahunchoge?","Cron job mein absolute path kyun zaroori hai?"]},
+
+4:{story:"Files manage karna = almari sambhalna 👕. mkdir = nayi shelf banao. New-Item = naya dabba rakho. Set-Content = dabbe ka saara saamaan nikaal ke naya bhar do. Add-Content = purane ke upar thoda aur daal do. Remove-Item = dabba bahar fenk do, aur dhyan rahe, yahan koi Recycle Bin wala kabaadiwala nahi hai! 🗑️",
+deep:["Set-Content poori file replace karta hai. Add-Content end mein jodta hai. Galat wala use kiya toh data gaya.","Copy-Item copy banata hai. Move-Item jagah badalta hai ya naam badalta hai (rename).","Command line se delete permanent hota hai.","Folder ke andar files hon toh delete ke liye -Recurse chahiye."],
+job:"Server pe config file badalne se pehle hamesha backup: Copy-Item app.conf app.conf.bak (Linux: cp app.conf app.conf.bak). Kuch toota toh backup wapas. Senior engineers ki pehli aadat yahi hai.",
+galti:["Text add karna tha par Set-Content chala diya: purana sab gaya.","Galat folder mein Remove-Item chala diya. Pehle pwd!"],
+trick:"'SET = Saaf karke likho, ADD = Aage jodo' ✍️.",
+master:["Ek important config badalne ka safe tarika step-by-step batao.","Set-Content aur Add-Content mein farak ek example se samjhao."]},
+
+5:{story:"Process = chalta hua program, jaise kitchen mein ek order jo ban raha hai 🍳. Har order ka number hota hai: PID. Agar ek order pe cook atak gaya aur baaki sab ruk gaye, toh manager woh order cancel karta hai: Stop-Process.",
+deep:["App kholte hi OS ek process banata hai aur unique PID deta hai.","Ek app ke kai processes ho sakte hain (Chrome har tab ke liye alag).","CPU itni tezi se processes ke beech switch karta hai ki sab ek saath chalte lagte hain.","Get-Process mein CPU column = ab tak total kitne second CPU use hua, yeh abhi ka % nahi hai."],
+job:"Support/SRE job mein roz: 'App hang ho gaya', 'server slow hai'. Tum process dhoondoge, uska CPU/memory dekhoge, logs padhoge, phir aaram se stop karoge. Linux mein yahi kaam ps, top aur kill se hota hai.",
+galti:["svchost, lsass jaise system processes band mat karna, Windows crash ho sakta hai.","Bina save kiye app ka process kill karna: data gaya."],
+trick:"'PID = Process ka ID card' 🪪. Bina ID card ke process ko pakadna mushkil.",
+master:["Ek app freeze hai. Pura process batao: kaise dhoondoge, kya check karoge, kaise band karoge?","Get-Process ka CPU column % kyun nahi hai?"]},
+
+6:{story:"Network = mohalle ki galiyan 🛣️. IP address = ghar ka number. Router = mohalle ka main gate/post office. Default gateway = woh gate jisse bahar ki duniya (internet) mein jaate ho. ping = 'Bhai, ghar pe ho?' chillana aur jawab ka wait karna 📢.",
+deep:["Tumhara laptop Wi-Fi se router se juda hai. Router internet provider se.","Router DHCP se tumhe IP automatically deta hai (jaise 192.168.1.7).","Data chhote packets mein tootta hai; har packet pe 'kahan se, kahan ko' likha hota hai.","ping ICMP packets bhejta hai. time=24ms matlab jaane-aane mein 24 millisecond (latency)."],
+job:"Jab koi bole 'site nahi khul rahi', tum pehle check karte ho: kya main network pe hoon (ping gateway)? Internet hai (ping 8.8.8.8)? Naam se chal raha hai (ping google.com)? Har step se problem chhoti hoti jaati hai.",
+galti:["ipconfig mein galat adapter (vEthernet WSL) ka IP padhna. Wi-Fi wala dekho.","ping fail = server down? Zaroori nahi! Bahut servers ping block karte hain."],
+trick:"Troubleshooting ki seedhi 🪜: Gateway → 8.8.8.8 → google.com. Jahan fail, wahi problem.",
+master:["ping 8.8.8.8 chal raha hai par ping google.com fail. Problem kya hai?","DHCP kya karta hai aur bina DHCP ke kya karna padta?"]},
+
+7:{story:"Office mein har bande ka extension number hota hai: 101, 102 (private IP). Bahar call karni ho toh sab ek hi main number use karte hain (public IP), aur receptionist (NAT) connect karti hai ☎️. Aur 127.0.0.1? Woh khud ko call karna hai: 'Hello, main hi bol raha hoon' 🤳😄.",
+deep:["Private ranges: 10.x.x.x, 172.16-31.x.x, 192.168.x.x. Yeh internet pe route nahi hote.","NAT tumhara private IP router ke public IP mein badalta hai, aur reply wapas tum tak laata hai.","/24 = 256 addresses. /16 = 65,536 addresses. Jitna chhota number, utna bada network.","127.0.0.1 kabhi computer se bahar nahi jaata. Jo app sirf 127.0.0.1 pe sun raha hai, use koi doosra device nahi chhoo sakta."],
+job:"AWS VPC mein har server ka private IP hota hai (jaise 10.0.1.25), aur zaroorat ho toh public IP. Database ko kabhi public nahi rakhte. Interview mein CIDR (/16, /24) pakka puchenge.",
+galti:["172.32.x.x ko private samajhna. Private sirf 172.16 se 172.31 tak.","Dost ko apna private IP dena aur sochna ki woh internet se aa jayega."],
+trick:"'10, 172.16, 192.168 = ghar ke andar wale' 🏠. Baaki sab = duniya wale 🌍.",
+master:["/24 subnet mein kitne IP hote hain aur kyun?","Ek app laptop pe localhost:3000 pe chal raha hai, phone se kyun nahi khulta? 2 reasons."]},
+
+8:{story:"DNS = phone ka contact list 📱. Tum 'Mummy' dabate ho, phone number khud dhoondh leta hai. Agar contact galat save hai, call galat jagah jayegi, chahe Mummy ka phone bilkul theek ho!",
+deep:["Pehle computer apni cache dekhta hai. Nahi mila toh resolver (router/ISP/8.8.8.8) se poochta hai.","Resolver root servers → .com servers → domain ke apne (authoritative) servers tak jaata hai.","Jawab TTL time tak cache rehta hai. Isliye DNS change turant sab jagah nahi dikhta.","Records: A (naam→IPv4), AAAA (IPv6), CNAME (naam→doosra naam), MX (email), TXT (verification)."],
+job:"'It's always DNS' 😅, yeh DevOps ka famous mazaak hai kyunki itni problems DNS se aati hain. Website migrate karte waqt TTL pehle kam karte hain taaki switch jaldi ho.",
+galti:["'Non-authoritative answer' ko error samajhna. Iska matlab bas: jawab cache se aaya.","DNS badla aur 1 minute mein sab jagah expect karna. TTL ka wait karo."],
+trick:"'A = Address, C = Copy naam (CNAME), MX = Mail eXpress' 📮.",
+master:["Website IP se khulti hai par naam se nahi. Step-by-step kya check karoge?","TTL kam rakhne ka fayda aur nuksaan kya hai?"]},
+
+9:{story:"IP = building ka address, PORT = flat number 🏬. Building mein 65,535 flats ho sakte hain! Security guard (firewall) ke paas list hai ki kis flat mein visitor ja sakta hai. TCP = phone call 📞 ('hello? sun rahe ho? haan!'). UDP = chhat se chillana 📢 (pahuncha toh theek, nahi toh bhi chalo).",
+deep:["Famous ports: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL.","TCP 3-way handshake: SYN → SYN-ACK → ACK. Phir data reliable aur order mein jaata hai.","UDP mein handshake nahi, isliye fast. DNS queries, video calls, games mein use.","Firewall rules: kaunsa port, kaunsa protocol, kahan se. AWS mein security groups aur NACL yahi karte hain."],
+job:"AWS mein sabse common galti: security group mein port band. Ya ulta, sab kuch 0.0.0.0/0 pe khula (hacker ki party 🎉). Tumhara rule: sirf zaroori port, sirf zaroori logon ke liye. SSH sirf apne IP se.",
+galti:["Problem 'fix' karne ke liye firewall hi band kar dena. Specific rule add karo.","ping chal gaya matlab port khula hai, yeh galat hai. ping ICMP hai, port nahi."],
+trick:"'22 = Do Do (SSH ki chaabi), 80 = Aath-Zero (web), 443 = Teen ka secure web 🔒'.",
+master:["TCP handshake ke 3 steps batao. Agar firewall SYN drop kare toh kya dikhega?","DNS UDP kyun use karta hai?"]},
+
+10:{story:"Web = restaurant 🍽️. Browser = customer (client). Server = kitchen. Request = order: 'GET ek plate biryani'. Response = khana + note: 200 'Lijiye sir' 😊, 404 'Yeh dish menu mein hi nahi hai' 🤷, 500 'Kitchen mein aag lag gayi' 🔥, 502 'Waiter aaya par kitchen ne jawab hi nahi diya' 😵.",
+deep:["Client server se TCP connection banata hai (HTTP 80, HTTPS 443).","HTTPS mein TLS data ko encrypt karta hai aur certificate server ki pehchaan prove karta hai.","Request mein method (GET, POST, PUT, DELETE), path (/login) aur headers hote hain.","Response mein status code, headers aur body (HTML/JSON) hota hai. 2xx success, 3xx redirect, 4xx tumhari galti, 5xx server ki galti.","Aage aksar reverse proxy/load balancer hota hai (nginx, AWS ALB). 502 matlab proxy ko peeche wale app se sahi jawab nahi mila."],
+job:"Incident mein status code tumhara GPS hai 🧭. 404? URL/route check karo. 403? Permission. 500? App ke logs. 502/503? Backend app down ya overloaded. curl -I tumhara best friend hai.",
+galti:["PowerShell mein curl likhna aur ajeeb output aana. curl.exe likho.","4xx ko server ki galti samajhna. 4xx = request mein problem."],
+trick:"'2 = Badhai ho 🎉, 3 = Wahan jao ➡️, 4 = Tumhari galti 🙋, 5 = Hamari galti 🔥'.",
+master:["nginx ke peeche app band hai. User ko kaunsa code dikhega aur kyun?","HTTP vs HTTPS: 3 farak batao."]},
+
+11:{story:"Virtualisation = ek bade bungalow ko flats mein baant dena 🏘️. Ek hi building (laptop), alag-alag flats (Windows, Ubuntu), har flat ka apna taala 🔐, par bijli-paani (CPU, RAM) shared. WSL = Windows ke bungalow mein ek Linux flat, bilkul free!",
+deep:["Hypervisor CPU, RAM, disk ko virtual machines mein baantta hai.","WSL 2 ek halki VM mein asli Linux kernel chalata hai, jise Windows manage karta hai.","Windows files Ubuntu mein /mnt/c/ pe milti hain. Ubuntu files Windows mein \\\\wsl$\\Ubuntu pe.","WSL sirf chalte waqt RAM leta hai. wsl --shutdown se band karo aur RAM free.","BIOS mein virtualisation (Intel VT-x) on hona chahiye."],
+job:"Cloud = virtualisation ka bada roop. AWS EC2 instance bhi ek virtual machine hai jo AWS ke physical server pe chal rahi hai. VM aur container ka farak interview ka favourite sawaal hai.",
+galti:["wsl --install normal window mein chalana. Admin wali window chahiye.","Linux username mein capital letters ya space daalna.","Password type karte waqt kuch nahi dikhta toh ghabrana. Linux mein yeh normal hai 🙈."],
+trick:"'VM = poora flat (apni kitchen, apna kernel) 🏠, Container = PG room (kitchen shared) 🛏️'.",
+master:["VM aur container mein 3 farak batao.","Tumhara laptop slow ho gaya WSL chalate hue. 2 cheezein kya karoge?"]}
+});

@@ -304,7 +304,7 @@ g:"Real automation: check disk, decide, log the result.",
 l:["shutil.disk_usage('/') gives total, used, free in bytes.",
 "Calculate percent, choose a status, write to a log file with the time.",
 "Schedule it with cron like your bash script."],
-c:[["import shutil\nfrom datetime import datetime\nt, u, f = shutil.disk_usage(\"/\")\npct = u / t * 100\nstatus = \"CRITICAL\" if pct > 90 else \"WARNING\" if pct > 80 else \"OK\"\nline = f\"{datetime.now():%F %T} disk={pct:.1f}% {status}\"\nprint(line)\nopen(\"disk.log\", \"a\").write(line + \"\\n\")","Disk alert with log"]],
+c:[["import shutil\nfrom datetime import datetime\nt, u, f = shutil.disk_usage(\"/\")\npct = u / t * 100\nstatus = \"CRITICAL\" if pct > 90 else \"WARNING\" if pct > 80 else \"OK\"\nline = f\"{datetime.now():%F %T} disk={pct:.1f}% {status}\"\nprint(line)\nwith open(\"disk.log\", \"a\") as f:\n    f.write(line + \"\\n\")","Disk alert with log"]],
 p:"Save it as disk_alert.py and schedule it with cron every 10 minutes.",
 q:["What does shutil.disk_usage give?",["CPU speed","Total, used and free disk space","Network speed"],1]},
 

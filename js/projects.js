@@ -339,7 +339,7 @@ window.PROJ = [
 "AWS keys are in ~/.aws, never in the repo",
 "For real sites, use CloudFront with HTTPS (S3 website endpoints are HTTP only)"
 ],
-"cost": "Very small: S3 storage and requests for a tiny site are usually a few rupees per month or covered by free usage, but check current S3 pricing and keep your $1 budget alert. Delete the bucket after the demo.",
+"cost": "Very small: S3 storage and requests for a tiny site are usually a few rupees per month or covered by free usage, but check current S3 pricing, your remaining Free Tier credits, and keep your $1 budget alert. Delete the bucket after the demo.",
 "cleanup": [
 "./cleanup.sh BUCKET",
 "Check in the S3 console that the bucket is gone",
@@ -413,7 +413,7 @@ window.PROJ = [
 "On your laptop: mkdir -p ~/projects/status-app/deploy && cd ~/projects/status-app && git init",
 "Create app.py, requirements.txt, requirements-dev.txt and test_app.py (code below). Test locally in a venv: pip install -r requirements.txt -r requirements-dev.txt && pytest -q && python3 app.py, then open http://localhost:8000",
 "Create deploy/status-app.service, deploy/nginx-status-app.conf and deploy/setup-ec2.sh.",
-"Launch EC2: Amazon Linux 2023, t3.micro (check free-tier eligibility for your account), your key pair, security group with SSH from My IP and HTTP from anywhere.",
+"Launch EC2: Amazon Linux 2023, t3.micro (paid from Free Tier credits on new accounts), your key pair, security group with SSH from My IP and HTTP from anywhere.",
 "Copy the project: scp -i ~/.ssh/mykey.pem -r app.py requirements.txt deploy ec2-user@PUBLIC-IP:~/status-app/",
 "Connect: ssh -i ~/.ssh/mykey.pem ec2-user@PUBLIC-IP, then cd status-app && sudo ./deploy/setup-ec2.sh",
 "Open http://PUBLIC-IP in your browser. You should see JSON results.",
@@ -486,7 +486,7 @@ window.PROJ = [
 "Key file has chmod 400",
 "For production: HTTPS with a certificate (e.g. Let's Encrypt or an ALB with ACM)"
 ],
-"cost": "A t3.micro may be free-tier eligible for new accounts, but check your account's current Free Tier terms. Running 24/7 outside free usage costs money. Terminate the instance after the demo. A public IPv4 address is also charged by AWS.",
+"cost": "On new accounts (since July 2025) a t3.micro is paid from your Free Tier credits ($100 + up to $100 more; Free plan up to 6 months). Running it 24/7 uses up credits. Terminate the instance after the demo. A public IPv4 address is also charged by AWS.",
 "cleanup": [
 "Terminate the EC2 instance",
 "Delete the security group if not reused",

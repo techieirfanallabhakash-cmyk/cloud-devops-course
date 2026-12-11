@@ -313,8 +313,9 @@
 
   function sec(num, title, body, cls) { return '<div class="card' + (cls ? " " + cls : "") + '"><h2><span class="num">' + num + "</span>" + title + "</h2>" + body + "</div>"; }
   function outBlock(o) { return '<div class="cmd"><pre>' + esc(o[0]) + '<button class="copy" data-act="copy">Copy</button></pre><div class="out-label">Expected output (example)</div><pre class="out">' + esc(o[1]) + "</pre></div>"; }
-  function hindiCard(d) {
-    var h = HI[d.li]; if (!h || !S.hindi) return "";
+  function hindiCard(d) { return hindiBox(HI[d.li]); }
+  function hindiBox(h) {
+    if (!h || !S.hindi) return "";
     return '<div class="card hindi"><h2>🇮🇳 Hindi mein samjho 😄</h2>' +
       '<p class="story">' + esc(h.story) + "</p>" +
       "<h3>⚙️ Andar se kaise kaam karta hai</h3>" + list(h.deep) +
@@ -325,7 +326,7 @@
   }
   function awsCard(d) {
     if (d.ph.n !== 5) return "";
-    return '<div class="card warn"><h2>💰 Cost and cleanup reminder</h2>' + list(["Free Tier does NOT mean everything is free. Check the price of every resource before you create it.", "Keep your $1 budget alert on. Use the Mumbai region (ap-south-1) consistently so you can find everything.", "After practice: stop or terminate EC2, delete unused EBS volumes, snapshots, Elastic IPs, load balancers and NAT gateways.", "Never put access keys in code, screenshots or GitHub. Use IAM roles on AWS resources."]) + "</div>";
+    return '<div class="card warn"><h2>💰 Cost and cleanup reminder</h2>' + list(["New accounts (since July 2025) get Free Tier credits ($100 + up to $100 more) and a Free plan that lasts up to 6 months or until credits run out. Credits are not unlimited: check the price of every resource first.", "Keep your $1 budget alert on. Use the Mumbai region (ap-south-1) consistently so you can find everything.", "After practice: stop or terminate EC2, delete unused EBS volumes, snapshots, Elastic IPs, load balancers and NAT gateways.", "Never put access keys in code, screenshots or GitHub. Use IAM roles on AWS resources."]) + "</div>";
   }
 
   function viewLesson(d) {
@@ -344,6 +345,7 @@
     var body, R = RICH[d.li];
     if (R) {
       var cmdsR = x.c && x.c.length ? '<p class="small muted">Type them yourself. Where: <b>' + esc(x.sh) + "</b></p>" + x.c.map(cmdBlock).join("") : '<p class="muted">No commands today.</p>';
+      if (R.code) cmdsR += "<h3>📄 Full scripts for today</h3>" + R.code.map(function (f) { return '<div class="small muted">' + esc(f[0]) + ' · create it with nano ' + esc(f[0]) + (/\.sh$/.test(f[0]) ? ', then chmod +x ' + esc(f[0]) : ', run with python3 ' + esc(f[0])) + '</div><div class="cmd"><pre>' + esc(f[1]) + '<button class="copy" data-act="copy">Copy</button></pre></div>'; }).join("");
       body = '<div class="pill deep">📘 Deep lesson · 14 parts</div>' +
         sec(1, "What is it?", "<p>" + esc(R.what) + "</p>") +
         sec(2, "Why do we need it?", "<p>" + esc(R.why) + "</p>") +
@@ -356,6 +358,7 @@
         sec(8, "Expected output", R.out.map(outBlock).join("") + '<p class="small muted">Your numbers and names will be different. Compare the shape of the output.</p>') +
         sec(9, "Common mistakes", list(R.mistakes)) +
         sec(10, "Troubleshooting", R.trouble.map(function (t) { return '<div class="tr"><b>❗ ' + esc(t[0]) + "</b><p>" + esc(t[1]) + "</p></div>"; }).join("")) +
+        (R.cost || R.clean ? '<div class="card warn"><h2>💰 Cost and cleanup</h2>' + (R.cost ? "<p>" + esc(R.cost) + "</p>" : "") + (R.clean ? "<p><b>Cleanup:</b></p>" + list(R.clean) : "") + "</div>" : "") +
         sec(11, "Hands-on exercise", "<p>" + esc(x.p) + "</p>") +
         quizCard.replace("✅ Check yourself", '<span class="num">12</span>Knowledge check') +
         sec(13, "Revision questions", '<p class="small muted">Answer in your notes without looking. Then check the lesson.</p><ol>' + R.rq.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>") +
@@ -408,6 +411,7 @@
     return '<div class="small muted">AI TRACK · WEEK ' + w + " OF 26</div><h1>🤖 " + esc(a.t) + "</h1>" +
       '<div class="remember"><small>Why it matters</small>' + esc(a.why) + "</div>" +
       '<div class="card ai"><h2><span class="num">1</span>Learn</h2>' + list(a.learn) + "</div>" +
+      hindiBox((window.AIHI || [])[w - 1]) +
       '<div class="card ai"><h2><span class="num">2</span>Key words</h2><p class="small muted">These are added to your flashcards.</p>' + terms + "</div>" +
       '<div class="card ai"><h2><span class="num">3</span>Hands-on lab</h2>' + a.lab.map(cmdBlock).join("") + "</div>" +
       '<div class="card ai"><h2><span class="num">4</span>Quiz</h2>' + quiz + "</div>" +
@@ -611,10 +615,10 @@
       '<div class="card"><h2>📍 Already started?</h2><p class="small muted">Mark all days before your current day as done.</p><div class="row"><input type="number" id="cur" min="1" max="180" value="' + currentDay() + '" style="width:120px"><button class="btn" data-act="set-day">Set my current day</button></div></div>' +
       '<div class="card"><h2>📲 Install as an app</h2><p><b>Android (Chrome):</b> tap ⋮ (top right) → <b>Add to Home screen</b> or <b>Install app</b>.</p><p><b>Laptop (Chrome/Edge):</b> click the install icon in the address bar.</p><p class="small muted">After installing, the app works offline too.</p><button class="btn hidden" id="installBtn" data-act="install">Install now</button></div>' +
       '<div class="card"><h2>💾 Backup your progress</h2><p class="small muted">Progress is saved only in this browser. Export a backup every week, and import it on your other device.</p><div class="row"><button class="btn" data-act="export">⬇ Export backup</button><label class="btn ghost">⬆ Import backup<input type="file" id="imp" accept=".json,application/json" class="hidden"></label></div></div>' +
-      '<div class="card"><h2>🇮🇳 Hindi mein samjho</h2><p class="small muted">Simple, funny Hinglish explanations inside lessons (Phase 1 now; more phases with each update).</p><button class="btn ghost" data-act="hindi">' + (S.hindi ? "ON: tap to turn off" : "OFF: tap to turn on") + "</button></div>" +
+      '<div class="card"><h2>🇮🇳 Hindi mein samjho</h2><p class="small muted">Simple, funny, in-depth Hinglish explanations inside lessons (every lesson in all 9 phases and all 26 AI lessons).</p><button class="btn ghost" data-act="hindi">' + (S.hindi ? "ON: tap to turn off" : "OFF: tap to turn on") + "</button></div>" +
       '<div class="card"><h2>🎨 Theme</h2><button class="btn ghost" data-act="theme">Switch light / dark</button></div>' +
       '<div class="card"><h2>⚠️ Reset</h2><p class="small muted">Deletes all progress, flashcards and notes in this browser.</p><button class="btn ghost" data-act="reset" style="border-color:var(--bad);color:var(--bad)">Reset everything</button></div>' +
-      '<p class="small muted" style="text-align:center">Cloud &amp; DevOps + AI · 180-Day Course · v5.0 (Stage 2)</p>';
+      '<p class="small muted" style="text-align:center">Cloud &amp; DevOps + AI · 180-Day Course · v7 (Stage 3 complete: all phases)</p>';
   }
 
   /* ---------- router ---------- */

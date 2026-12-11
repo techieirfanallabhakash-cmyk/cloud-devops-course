@@ -114,3 +114,28 @@ Not verified:
 ## Not verified (no access here): please report anything that fails
 - `docker build` / `docker compose up`, `terraform init/validate/apply`, `ansible-playbook`, `kind` / `kubectl` / `helm` were **not executed**: no Docker, Terraform, Ansible, Kubernetes or AWS access in this environment. They were written and reviewed carefully, including fixes found during review (numeric non-root user `10001` so Kubernetes `runAsNonRoot` works; nginx `default_server` conflict on Amazon Linux).
 - AWS prices and Free Tier terms change: check them before creating resources.
+
+---
+
+# Stage 3, part 1 (v6.0): Phase 2 Linux & Bash in depth
+- Days 15–41 (24 lessons) now use the 14-part deep format, with Ubuntu 24.04 example outputs, common mistakes, troubleshooting, revision and interview questions.
+- Deep "Hindi mein samjho" Hinglish for all 24 lessons.
+- Full, ready-to-run scripts added to the Bash lessons: hello.sh, greet.sh, check.sh, service.sh, sitecheck.sh, functions.sh, health.sh.
+- Ubuntu vs Red Hat/Amazon Linux differences explained (adduser vs useradd, apt vs dnf, sudo vs wheel group).
+- Tests run: all 7 scripts pass `bash -n`; greet.sh, check.sh and hello.sh were also run for real (a missing-USER bug was found and fixed in hello.sh). All 24 Phase 2 days render all sections and the Hinglish box. Earlier test suites passed again with no JavaScript errors.
+- Next: Phase 3 (Git), then Python, AWS (latest facts checked online), Docker, CI/CD and IaC, Kubernetes, then the AI lessons and job-ready days.
+
+## Stage 3 complete (v7, 11 Dec 2026)
+
+Added:
+- Deep 14-part lessons + Hinglish for Phase 6 Docker (deep6.js), Phase 7 CI/CD & IaC (deep7.js), Phase 8 Kubernetes & Monitoring and Phase 9 Job Ready (deep8.js).
+- Hinglish "Hindi mein samjho" for all 26 AI lessons (deep9.js, shown in the AI lesson view when the toggle is on).
+- All 154 lessons now have deep content and Hinglish.
+- Facts checked for current wording: Terraform S3 native state locking (use_lockfile, 1.10+), EKS Pod Identity, AWS AI Practitioner exam code AIF-C01. Prices and exam fees are not stated; the lessons tell the learner to check the official pages.
+
+Tests run (real):
+- Browser test (Playwright, 390 px phone size): all 154 lesson days show "What is it?", "Expected output", "Interview questions" and "Hindi mein samjho"; all 26 AI lessons show Hinglish; no JavaScript errors.
+- Stage 1 suite (test4) and projects suite (test5) passed again; saved progress key unchanged.
+- YAML in lesson code (GitHub Actions, Compose, Ansible playbook, Kubernetes manifests) parsed with a YAML parser.
+
+Not tested here: Jenkins, Terraform, Ansible, kubectl/kind, Helm, EKS, Prometheus/Grafana commands against real systems; a real phone install.

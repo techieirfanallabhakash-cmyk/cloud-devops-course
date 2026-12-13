@@ -394,7 +394,8 @@
     var V = LV[d.li], Lk = V[k], n = d.n;
     if (!unlocked) return '<div class="card lvl ' + cls + ' locked" id="lv-' + k + '"><h2>' + label + ": " + esc(Lk.t) + '</h2><p class="muted">🔒 Pass the previous level quiz (2 of 3 correct) to unlock.</p></div>';
     var sc = lvlScore(n, k, Lk.q), passed = sc.right >= Math.ceil(sc.total * 2 / 3);
-    var body = teach(Lk.teach);
+    var body = (Lk.en ? '<div class="en-box"><div class="lang-tag">📘 In simple English</div>' + teach(Lk.en) + "</div>" : "") +
+      '<div class="hi-box"><div class="lang-tag">😄 Ab Hinglish mein (yaad rakhne ke liye)</div>' + teach(Lk.teach) + "</div>";
     if (Lk.demo) body += "<h3>⌨️ Guided demo: type these yourself</h3>" + Lk.demo.map(demoBlock).join("");
     if (Lk.lab) body += '<div class="labbox"><h3>🧪 Your lab: ' + esc(Lk.lab.goal) + "</h3><ol>" + Lk.lab.steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>" + (Lk.lab.check ? "<p><b>✔ You are done when:</b></p>" + list(Lk.lab.check) : "") + "</div>";
     if (Lk.bf) body += '<div class="labbox bf"><h3>💥 Break and fix</h3><p>' + esc(Lk.bf.story) + "</p><ol>" + Lk.bf.steps.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol><details><summary>Show the fix (only after you try!)</summary><p>" + esc(Lk.bf.ans) + "</p></details></div>";
@@ -719,7 +720,7 @@
       '<div class="card"><h2>🇮🇳 Hindi mein samjho</h2><p class="small muted">Simple, funny, in-depth Hinglish explanations inside lessons (every lesson in all 9 phases and all 26 AI lessons).</p><button class="btn ghost" data-act="hindi">' + (S.hindi ? "ON: tap to turn off" : "OFF: tap to turn on") + "</button></div>" +
       '<div class="card"><h2>🎨 Theme</h2><button class="btn ghost" data-act="theme">Switch light / dark</button></div>' +
       '<div class="card"><h2>⚠️ Reset</h2><p class="small muted">Deletes all progress, flashcards and notes in this browser.</p><button class="btn ghost" data-act="reset" style="border-color:var(--bad);color:var(--bad)">Reset everything</button></div>' +
-      '<p class="small muted" style="text-align:center">Cloud &amp; DevOps + AI · 180-Day Course · v8 (3-level days: Phase 1)</p>';
+      '<p class="small muted" style="text-align:center">Cloud &amp; DevOps + AI · 180-Day Course · v8.14 (3-level days: all 154 lesson days)</p>';
   }
 
   /* ---------- router ---------- */

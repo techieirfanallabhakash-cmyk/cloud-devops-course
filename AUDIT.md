@@ -157,3 +157,16 @@ New day format (Phase 1, days 1–13, 12 lessons):
 
 Tests run (real): new browser flow test (layout, locked levels, fail→retry, unlock, ticket blocked until rubric ticked, stand-up, 7/7, timer, complete → Day 2, warm-up uses Day 1, home Continue, progress persists after reload, all 12 Phase 1 lesson days render, Day 16 still uses the older layout), no JS errors; test4 (progress kept, import, links), test5 (projects) passed. test4's two "deep 14 parts on Day 2" checks now fail by design: that content moved into the collapsed Reference notes.
 Not tested: the PowerShell/WSL commands on a real Windows laptop (they were written and checked by reading; please report any command that errors).
+
+## v8.1–v8.14 (13 Dec 2026): 3-level format for every lesson day (Phases 1–9)
+
+- All 154 lesson days now use the v8 format: learning target, 4-hour plan, warm-up, Basic → Medium → Mastery, ticket lab, stand-up and final check. The 26 revision/final days keep their own layout.
+- Every level has a simple-English explanation first ("📘 In simple English"), then a funny Hinglish explanation ("😄 Ab Hinglish mein").
+- Phases added in this round: 5 AWS (Days 85–111), 6 Docker (113–132), 7 CI/CD, Terraform, Ansible, YAML (134–153), 8 Kubernetes and monitoring (155–174), 9 Job ready (176–179).
+- Security rules followed throughout: no chmod 777, no hard-coded or stored cloud keys (SSO profiles, instance roles, GitHub OIDC), no public databases, no secrets in Git (Vault, Compose secrets, Kubernetes Secret warnings), least-privilege security groups (no open SSH; Session Manager), downloads verified with checksums, versions pinned.
+- AWS facts checked on the web on 13 Dec 2026: Free plan credits and duration, eligible instance types, that public IPv4 is charged, and that Free plan accounts can only use selected services. Every lab that creates paid resources has a teardown step. EKS is an optional, time-boxed lab.
+- No guarantee of employment is claimed anywhere; Phase 9 says so explicitly.
+- Progress storage key unchanged (cdc180-v1); existing progress is kept.
+
+Tests run (real, in a headless browser): every day 1–180 renders without JS errors; all 154 lesson days have the v8 format and English boxes; v8 flow test, projects test and progress/import/links test pass; the offline single file renders Days 145 and 176 without errors. Python-only and YAML demo outputs in Phases 7–9 (DORA maths, flaky-test sample, error budget and burn-rate maths, percentiles, YAML parsing, career keyword check) were run and the shown outputs match.
+Not tested: AWS, Docker, Kubernetes, Terraform, Ansible, Jenkins, Helm, Prometheus/Grafana/Loki commands against real systems (sample outputs are realistic examples, and IDs, versions and timings will differ), the PowerShell/WSL commands on a real Windows laptop, and a real phone install. Tool versions in the commands were current as far as known in Dec 2026; check each tool's latest release before installing.

@@ -139,3 +139,21 @@ Tests run (real):
 - YAML in lesson code (GitHub Actions, Compose, Ansible playbook, Kubernetes manifests) parsed with a YAML parser.
 
 Not tested here: Jenkins, Terraform, Ansible, kubectl/kind, Helm, EKS, Prometheus/Grafana commands against real systems; a real phone install.
+
+## v8 (13 Dec 2026): 3-level days, Phase 1
+
+Fixes:
+- Progress: days only advanced after tapping a button at the very bottom. Now each day has a 7-step progress bar at the top; when all steps are done a "complete Day N and open Day N+1" button appears. The home page shows "Continue: Day N" and "Last completed". A weekly backup reminder explains that the website, offline file and phone keep separate progress.
+
+New day format (Phase 1, days 1–13, 12 lessons):
+- Learning target (what, why, job use, "after today you can").
+- 4-hour plan with per-block timers (morning 2 h + evening 2 h).
+- Warm-up: 5 recall questions from 1, 2, 3, 7, 14 and 30 days back.
+- 🟢 Basic → 🟡 Medium → 🔴 Mastery, each with Hinglish teaching, guided demo commands with expected output, a lab or break-and-fix, and a 3-question quiz; pass 2/3 to unlock the next level; retry allowed.
+- "Explain it back" box per level with a copy-ready AI check prompt.
+- Job ticket lab (ChaiCloud practice company): ticket ID, priority, requester, acceptance criteria, safety rules, hints, deliverables, self-check rubric.
+- Daily stand-up (English) and final check quiz. Old 14-part notes kept as collapsible reference.
+- Practice company: Windows laptop = ws-irfan, WSL Ubuntu = srv-01 (Day 13). More servers come in Phase 2.
+
+Tests run (real): new browser flow test (layout, locked levels, fail→retry, unlock, ticket blocked until rubric ticked, stand-up, 7/7, timer, complete → Day 2, warm-up uses Day 1, home Continue, progress persists after reload, all 12 Phase 1 lesson days render, Day 16 still uses the older layout), no JS errors; test4 (progress kept, import, links), test5 (projects) passed. test4's two "deep 14 parts on Day 2" checks now fail by design: that content moved into the collapsed Reference notes.
+Not tested: the PowerShell/WSL commands on a real Windows laptop (they were written and checked by reading; please report any command that errors).
